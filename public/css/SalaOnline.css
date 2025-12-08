@@ -1,0 +1,80 @@
+body{
+      background-image: url("../assets/Imagenes/fondoTablero.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;      
+    }
+    
+    .codigo-sala {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 15px;
+      font-size: 2em;
+      font-weight: bold;
+      letter-spacing: 0.3em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin: 20px 0;
+      animation: pulse 2s infinite;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .codigo-sala:hover {
+      transform: scale(1.05);
+    }
+    
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+      50% { box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5); }
+    }
+
+    .jugador-item {
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .badge-creador {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+    }
+
+    .badge-online {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .tooltip-copied {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #28a745;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .tooltip-copied.show {
+      opacity: 1;
+    }

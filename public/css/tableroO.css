@@ -1,0 +1,339 @@
+/* Posicionamiento absoluto de recintos sobre el tablero */
+/* Ajusta estos valores según las coordenadas exactas de tu imagen de tablero */
+
+.recinto {
+  position: absolute;
+  border: 2px dashed transparent;
+  transition: all 0.3s;
+}
+
+.recinto:hover {
+  border-color: rgba(76, 175, 80, 0.5);
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* La mina de la equivalencia (arriba izquierda) */
+.equivalencia {
+  top: 8%;
+  left: 6%;
+  width: 28%;
+  height: 22%;
+}
+
+/* La cabaña de la tríada (arriba derecha, zona beige) */
+.triada {
+  top: 12%;
+  right: 8%;
+  width: 18%;
+  height: 18%;
+}
+
+/* El páramo del amor (izquierda centro, zona clara) */
+.amor {
+  top: 35%;
+  left: 8%;
+  width: 22%;
+  height: 28%;
+}
+
+/* La fosa del rey (centro derecha, zona amarilla con corona) */
+.rey {
+  top: 50%;
+  right: 10%;
+  width: 15%;
+  height: 15%;
+}
+
+/* El purgatorio de la diferencia (centro, zona naranja) */
+.diferencia {
+  top: 32%;
+  right: 28%;
+  width: 28%;
+  height: 22%;
+}
+
+/* El templo de la soledad (abajo izquierda, zona amarilla) */
+.soledad {
+  bottom: 18%;
+  left: 10%;
+  width: 15%;
+  height: 18%;
+}
+
+/* El río infernal (zona azul central) */
+.rio {
+  top: 48%;
+  left: 35%;
+  width: 12%;
+  height: 35%;
+  border-radius: 50%;
+}
+
+/* Estados de drag and drop */
+.recinto.drag-over {
+  border-color: #4CAF50;
+  background-color: rgba(76, 175, 80, 0.3);
+  transform: scale(1.02);
+}
+
+.recinto.ocupado {
+  border-color: #FF9800;
+}
+
+/* Mobs colocados en los recintos */
+.mob-colocado {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  pointer-events: none;
+  animation: aparecer 0.3s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+body{
+      background-image: url("../assets/Imagenes/fondoTablero.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    #tablero {
+      max-width: 455px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .tablero-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tablero-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .tablero-principal {
+      border: 3px solid #4CAF50;
+    }
+
+    .tablero-otro {
+      border: 2px solid #FF9800;
+    }
+
+    .nombre-jugador {
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .nombre-jugador.actual {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+    }
+
+    .nombre-jugador.otro {
+      background: linear-gradient(135deg, #FF9800, #F57C00);
+      color: white;
+    }
+
+    .mobs-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .dino-img {
+      width: 60px;
+      height: 60px;
+      cursor: grab;
+      transition: transform 0.2s;
+      border-radius: 8px;
+      background: white;
+      padding: 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .dino-img:hover {
+      transform: scale(1.15);
+    }
+
+    .dino-img:active {
+      cursor: grabbing;
+    }
+
+    .dino-img.dragging {
+      opacity: 0.5;
+      cursor: grabbing;
+    }
+
+    /* Estilos de los recintos */
+    .recinto {
+      position: absolute;
+      display: grid;
+      background-color: rgba(0, 0, 0, 0);
+      justify-items: center;
+      align-items: center;
+      gap: 1px;
+      transition: background-color 0.3s;
+    }
+
+    .recinto.drag-over {
+      background-color: rgba(76, 175, 80, 0.3);
+      border: 2px dashed #4CAF50;
+    }
+
+    .recinto img {
+      max-width: 90%;
+      height: auto;
+      top: 10%;
+      justify-self: center;
+      align-self: center;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .recinto.equivalencia {
+      top: 2%; 
+      left: 1%;
+      width: 36%; 
+      height: 20%; 
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .recinto.equivalencia img {
+      max-width: 125%;
+    }
+
+    .recinto.equivalencia img:nth-child(1),
+    .recinto.equivalencia img:nth-child(2),
+    .recinto.equivalencia img:nth-child(3) {
+      transform: translateX(12px);
+    }
+
+    .recinto.equivalencia img:nth-child(4) {
+      transform: translateX(8px);
+    }
+
+    .recinto.equivalencia img:nth-child(5) {
+      transform: translateX(5px);
+    }
+
+    .recinto.triada {
+      top: 33%; 
+      left: .2%; 
+      width: 31%; 
+      height: 20%;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .recinto.triada img {
+      max-width: 120%;
+    }
+
+    .recinto.triada img:nth-child(1) {
+      grid-column: 2;
+    }
+
+    .recinto.diferencia {
+      top: 45%; 
+      left: 58%; 
+      width: 36%; 
+      height: 20%;
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .recinto.diferencia img {
+      max-width: 125%;
+    }
+
+    .recinto.diferencia img:nth-child(1) {
+      transform: translateX(-4px);
+    }
+
+    .recinto.diferencia img:nth-child(2) {
+      transform: translateX(-5px);
+    }
+
+    .recinto.diferencia img:nth-child(3) {
+      transform: translateX(-9px);
+    }
+
+    .recinto.diferencia img:nth-child(4) {
+      transform: translateX(-13px);
+    }
+
+    .recinto.diferencia img:nth-child(5),
+    .recinto.diferencia img:nth-child(6) {
+      transform: translateX(-15px);
+    }
+
+    .recinto.rey {
+      top: 3%; 
+      left: 74.5%; 
+      width: 22%; 
+      height: 14%;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .recinto.rey img:nth-child(1) {
+      grid-column: 2;
+    }
+
+    .recinto.amor {
+      top: 74%; 
+      left: 3.5%; 
+      width: 27%; 
+      height: 19%;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .recinto.soledad {
+      top: 72%; 
+      left: 69%; 
+      width: 27%; 
+      height: 23%;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .recinto.soledad img:nth-child(1) {
+      grid-column: 2;
+    }
+
+    .recinto.rio {
+      top: 77.5%; 
+      left: 34%; 
+      width: 33%; 
+      height: 22%;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      align-items: center;
+      justify-items: center;
+    }
+
+    .recinto.rio img {
+      width: 93%;
+      height: 93%;
+      object-fit: contain;
+    }
